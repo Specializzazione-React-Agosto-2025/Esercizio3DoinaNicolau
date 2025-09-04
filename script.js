@@ -68,63 +68,40 @@
 // }, 1000);
 
 // Fetch API con async/await
-document.addEventListener('DOMContentLoaded', () => {
-    const loadPostsBtn = document.getElementById('loadPostsBtn');
-    const postsContainer = document.getElementById('postsContainer');
-    const loadingSpinner = document.getElementById('loadingSpinner');
 
-    const API_URL = 'https://jsonplaceholder.typicode.com/posts';
+const loadBtn = document.getElementById("loadBtn");
+const postArea = document.getElementById("posts");
+const spinner = document.getElementById("spinner");
 
-    // Funzione per mostrare lo spinner
-    function showSpinner() {
-        loadingSpinner.style.display = 'block';
+// Funzione asincrona con try...catch
+async function fetchPosts() {
+  spinner.classList.remove("hidden");
+  postArea.innerHTML = "";
+
+  try {
+    const response = await fetch("https://jsonplaceholder.typicode.com/posts");
+    if (!response.ok) {
+      throw new Error("Errore nel caricamento dei post");
     }
 
-    // Funzione per nascondere lo spinner
-    function hideSpinner() {
-        loadingSpinner.style.display = 'none';
-    }
+    const data = await response.json();
 
-    // Funzione per creare una card per il post
-    function createPostCard(post) {
-        const postCard = document.createElement('div');
-        postCard.classList.add('post-card');
-        postCard.innerHTML = `
-            <h3>${post.title}</h3>
-            <p>${post.body}</p>
-        `;
-        return postCard;
-    }
+    data.slice(0, 10).forEach((post) => {
+      const card = document.createElement("div");
+      card.classList.add("post-card");
+      card.innerHTML = `
+        <h3>${post.title}</h3>
+        <p>${post.body}</p>
+      `;
+      postArea.appendChild(card);
+    });
 
-    // Funzione asincrona per caricare i post
-    async function fetchPosts() {
-        // Pulisce il contenitore dei post prima di caricare nuovi dati
-        postsContainer.innerHTML = '';
-        showSpinner();
+  } catch (err) {
+    postArea.innerHTML = `<p style="color:red;">${err.message}</p>`;
+  } finally {
+    spinner.classList.add("hidden");
+  }
+}
 
-        try {
-            const response = await fetch(API_URL);
-
-            // Controlla se la risposta è ok (status 200)
-            if (!response.ok) {
-                throw new Error(`Errore HTTP: ${response.status}`);
-            }
-
-            const posts = await response.json();
-
-            // Nasconde lo spinner e visualizza i post
-            hideSpinner();
-            posts.forEach(post => {
-                postsContainer.appendChild(createPostCard(post));
-            });
-
-        } catch (error) {
-            console.error('Si è verificato un errore durante il caricamento dei post:', error);
-            hideSpinner();
-            postsContainer.innerHTML = `<p class="error-message">Impossibile caricare i post: ${error.message}. Riprova più tardi.</p>`;
-        }
-    }
-
-    // Aggiungi l'event listener al bottone
-    loadPostsBtn.addEventListener('click', fetchPosts);
-});
+// Associo la funzione al click
+loadBtn.addEventListener("click", fetchPosts);

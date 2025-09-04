@@ -16,17 +16,20 @@
     <div id="second_number" style="font-size:2rem; margin:50px;">0</div>
     <div id="countdown" style="font-size:2rem; margin:50px;">10</div> -->
 
-     
-  <div class="container">
-        <h1>Lista Post</h1>
-        <button id="loadPostsBtn">Carica Post</button>
-        <div class="posts-container" id="postsContainer">
-            <div class="spinner" id="loadingSpinner"></div>
-            <!-- I post verranno caricati qui -->
-        </div>
-    </div>
+  <h1>Caricamento dei Post</h1>
 
+  <!-- Bottone -->
+  <button id="loadBtn">Carica i post</button>
 
+  <!-- Area dei post -->
+  <div id="postArea" class="post-area">
+    <!-- Spinner nascosto inizialmente -->
+    <div id="spinner" class="spinner hidden"></div>
+    <!-- Qui verranno caricati i post -->
+    <div id="posts"></div>
+  </div>
+
+ 
     <script src="./script.js"></script>
 
 </body>
