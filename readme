@@ -181,3 +181,8 @@ async function getData() {
 }
 
 getData();
+
+
+es. 
+replicare l'esercizio della lezione
+e aggiungere eventi, e allo scattare di determinati eventi far scattare determinati eventi e fare delle chiamate. 

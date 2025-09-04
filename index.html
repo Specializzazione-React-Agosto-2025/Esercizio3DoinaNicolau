@@ -4,16 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+
 </head>
 <body>
-    <div style="height: 100vh; background: lightgray;">
-    <h1 id="chrismas">Quanto manca a Natale?</h1>
+    <!-- <div style="height: 100vh; background: lightgray;">
+        <h1 id="chrismas">Quanto manca a Natale?</h1>
     </div>
 
-  <div id="first_number" style="font-size:2rem; margin:50px;">0</div>
-  <div id="second_number" style="font-size:2rem; margin:50px;">0</div>
+    <div id="first_number" style="font-size:2rem; margin:50px;">0</div>
+    <div id="second_number" style="font-size:2rem; margin:50px;">0</div>
+    <div id="countdown" style="font-size:2rem; margin:50px;">10</div> -->
+
+     
+  <div class="container">
+        <h1>Lista Post</h1>
+        <button id="loadPostsBtn">Carica Post</button>
+        <div class="posts-container" id="postsContainer">
+            <div class="spinner" id="loadingSpinner"></div>
+            <!-- I post verranno caricati qui -->
+        </div>
+    </div>
 
 
- <script src="./script.js"></script>
+    <script src="./script.js"></script>
+
 </body>
 </html>
