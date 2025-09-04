@@ -1,68 +1,61 @@
 body {
-    font-family: Arial, sans-serif;
-    margin: 20px;
-    background-color: #f4f4f4;
+  font-family: Arial, sans-serif;
+  padding: 20px;
 }
-.container {
-    max-width: 800px;
-    margin: 0 auto;
-    background-color: #fff;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
+
 button {
-    padding: 10px 20px;
-    font-size: 16px;
-    cursor: pointer;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    margin-bottom: 20px;
+  padding: 10px 15px;
+  background: #007bff;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  margin-bottom: 20px;
 }
+
 button:hover {
-    background-color: #0056b3;
+  background: #0056b3;
 }
-.posts-container {
-    position: relative; /* Necessario per posizionare lo spinner */
-    min-height: 200px; /* Per dare spazio allo spinner anche senza post */
-    border: 1px solid #ddd;
-    padding: 10px;
-    border-radius: 5px;
+
+.post-area {
+  min-height: 200px;
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 6px;
+  background: #f9f9f9;
+  position: relative;
+  text-align: center;
 }
-.post-card {
-    background-color: #e9ecef;
-    border: 1px solid #ced4da;
-    margin-bottom: 10px;
-    padding: 15px;
-    border-radius: 5px;
+
+.lds-ring {
+  display: none; /* nascosto inizialmente */
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 20px auto;
 }
-.post-card h3 {
-    margin-top: 0;
-    color: #333;
+
+.lds-ring.visible {
+  display: inline-block; /* quando aggiungiamo la classe 'visible', appare */
 }
-.post-card p {
-    color: #555;
+
+.lds-ring div {
+  box-sizing: border-box;
+  display: block;
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  margin: 8px;
+  border: 8px solid #007bff;
+  border-radius: 50%;
+  animation: lds-ring 1.2s linear infinite;
+  border-color: #007bff transparent transparent transparent;
 }
-.spinner {
-    display: none; /* Nascosto di default */
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    border: 4px solid #f3f3f3;
-    border-top: 4px solid #007bff;
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    animation: spin 1s linear infinite;
-}
-@keyframes spin {
-    0% { transform: translate(-50%, -50%) rotate(0deg); }
-    100% { transform: translate(-50%, -50%) rotate(360deg); }
-}
-.error-message {
-    color: red;
-    font-weight: bold;
+.lds-ring div:nth-child(1) { animation-delay: -0.45s; }
+.lds-ring div:nth-child(2) { animation-delay: -0.3s; }
+.lds-ring div:nth-child(3) { animation-delay: -0.15s; }
+
+@keyframes lds-ring {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }

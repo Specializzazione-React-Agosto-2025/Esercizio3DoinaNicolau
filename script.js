@@ -69,39 +69,37 @@
 
 // Fetch API con async/await
 
-const loadBtn = document.getElementById("loadBtn");
-const postArea = document.getElementById("posts");
-const spinner = document.getElementById("spinner");
+document.addEventListener("DOMContentLoaded", () => {
+  const loadBtn = document.getElementById("loadBtn");
+  const postArea = document.getElementById("posts");
+  const loader = document.getElementById("customLoader");
 
-// Funzione asincrona con try...catch
-async function fetchPosts() {
-  spinner.classList.remove("hidden");
-  postArea.innerHTML = "";
+  loadBtn.addEventListener("click", () => {
+    postArea.innerHTML = "";
 
-  try {
-    const response = await fetch("https://jsonplaceholder.typicode.com/posts");
-    if (!response.ok) {
-      throw new Error("Errore nel caricamento dei post");
-    }
+    // Mostro il loader
+    loader.classList.add("visible");
 
-    const data = await response.json();
+    setTimeout(async () => {
+      try {
+        const response = await fetch("https://jsonplaceholder.typicode.com/posts");
+        if (!response.ok) throw new Error("Errore nel caricamento dei post");
 
-    data.slice(0, 10).forEach((post) => {
-      const card = document.createElement("div");
-      card.classList.add("post-card");
-      card.innerHTML = `
-        <h3>${post.title}</h3>
-        <p>${post.body}</p>
-      `;
-      postArea.appendChild(card);
-    });
+        const data = await response.json();
 
-  } catch (err) {
-    postArea.innerHTML = `<p style="color:red;">${err.message}</p>`;
-  } finally {
-    spinner.classList.add("hidden");
-  }
-}
+        data.slice(0, 10).forEach(post => {
+          const card = document.createElement("div");
+          card.classList.add("post-card");
+          card.innerHTML = `<h3>${post.title}</h3><p>${post.body}</p>`;
+          postArea.appendChild(card);
+        });
 
-// Associo la funzione al click
-loadBtn.addEventListener("click", fetchPosts);
+      } catch (err) {
+        postArea.innerHTML = `<p style="color:red;">${err.message}</p>`;
+      } finally {
+        // Nascondo il loader
+        loader.classList.remove("visible");
+      }
+    }, 3000);
+  });
+});
